@@ -1,35 +1,154 @@
-/* Colors and navigation for all four pages */
+/* Use deep purple and lavender across all four pages. */
 body {
-  background-color: #f6f3f9;
+  margin: 0;
+  background: #f6f3f9;
   color: #241a30;
 }
 
-nav {
+nav[aria-label="Main navigation"] {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.5rem;
   padding: 1rem;
-  background-color: #392354;
+  background: #392354;
 }
 
 nav a {
-  color: white;
+  display: block;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.5rem;
+  color: #fff;
+  text-decoration: none;
 }
 
+nav a:hover,
+nav a:focus-visible {
+  background: #52386e;
+  color: #fff;
+}
+
+nav a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Highlight the current page in lavender. */
 nav a[aria-current="page"] {
-  font-weight: bold;
+  background: #e9ddf7;
+  color: #392354;
+  font-weight: 700;
 }
 
 main {
-  padding-block: 2rem;
+  width: calc(100% - 2rem);
+  max-width: 58rem;
+  margin: 0 auto;
+  padding-block: 2.5rem;
 }
 
-/* Campus event cards */
-article {
-  max-width: 36rem;
+h1 {
+  margin-bottom: 0.75rem;
+  color: #392354;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+}
+
+/* Give event and dining information a consistent card layout. */
+main article,
+main section {
   margin-top: 1rem;
-  padding: 1rem;
-  border: 1px solid #d4c9df;
-  border-radius: 0.75rem;
-  background-color: white;
+  padding: 1.25rem;
+  border: 1px solid #ded3e8;
+  border-radius: 0.85rem;
+  background: #fff;
+  box-shadow: 0 3px 10px #39235412;
+}
+
+main article p:last-child,
+main section p:last-child {
+  margin-bottom: 0;
+}
+
+#event-filter {
+  display: block;
+  max-width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #8c789e;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #241a30;
+}
+
+#weather {
+  color: #392354;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+/* Arrange the navigation in two columns on phones. */
+@media (max-width: 600px) {
+  nav[aria-label="Main navigation"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  main {
+    padding-block: 1.5rem;
+  }
+}
+/* Put the assignment list and weekly plan side by side when space allows. */
+.planner-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.planner-note {
+  color: #5f4e70;
+}
+
+.assignment-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.assignment-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.85rem 0;
+}
+
+.assignment-list li + li {
+  border-top: 1px solid #ded3e8;
+}
+
+.assignment-list li div span {
+  display: block;
+  color: #5f4e70;
+  font-size: 0.9rem;
+}
+
+.due-day {
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.5rem;
+  background: #e9ddf7;
+  color: #392354;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.week-steps li + li {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 700px) {
+  .planner-grid {
+    grid-template-columns: 1fr;
+  }
 }
